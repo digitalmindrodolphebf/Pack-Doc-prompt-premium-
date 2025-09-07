@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pack 110 Prompts Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,#0f1224,#050611);
+      color:#eaeaea;
+    }
+    a{text-decoration:none;color:inherit;}
+
+    /* HEADER */
+    header {
+      position:sticky;top:0;z-index:1000;
+      background:rgba(17,20,39,0.9);
+      backdrop-filter:blur(12px);
+      padding:15px 25px;
+      display:flex;justify-content:space-between;align-items:center;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+    header h1 {
+      font-size:1.6rem;font-weight:700;
+      background:linear-gradient(90deg,#00ff84,#00ccff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    header button {
+      background:linear-gradient(135deg,#00ff84,#00ccff);
+      border:none;padding:10px 20px;
+      border-radius:12px;font-weight:600;cursor:pointer;
+      color:#0f1224;
+      box-shadow:0 0 15px rgba(0,255,180,0.6);
+      transition:.3s;
+    }
+    header button:hover{transform:scale(1.07);}
+
+    /* HERO */
+    .hero{text-align:center;padding:70px 20px 40px;}
+    .hero h2 {
+      font-size:2.6rem;font-weight:700;
+      background:linear-gradient(90deg,#00ff84,#00ccff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:20px;
+    }
+    .hero p {color:#bbb;font-size:1.15rem;max-width:750px;margin:auto;line-height:1.6;}
+
+    /* INSTRUCTIONS */
+    .instructions {
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      margin:40px auto;
+      padding:25px;
+      border-radius:18px;
+      max-width:850px;
+      box-shadow:0 12px 25px rgba(0,0,0,0.5);
+    }
+    .instructions h3 {
+      margin-bottom:15px;font-size:1.3rem;
+      color:#00ff84;font-weight:600;
+    }
+    .instructions li {margin:10px 0;font-size:1rem;color:#ddd;}
+
+    /* PROMPTS */
+    .prompts {
+      max-width:1200px;margin:50px auto;
+      display:grid;gap:30px;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      padding:0 20px;
+    }
+    .prompt-card {
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:22px;border-radius:18px;
+      display:flex;flex-direction:column;gap:18px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.5);
+      backdrop-filter:blur(12px);
+      transition:all .3s ease;
+    }
+    .prompt-card:hover{transform:translateY(-6px) scale(1.02);}
+
+    .images {
+      display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;
+    }
+    .images img {
+      width:45%;min-width:150px;border-radius:12px;
+      transition:.3s;box-shadow:0 0 12px rgba(0,255,132,0.4);
+    }
+    .images img:hover {transform:scale(1.05);}
+    .sticker{font-size:2rem;color:#00ff84;animation:bounce 1.5s infinite;}
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+    .prompt-box {
+      background:rgba(15,18,36,0.9);
+      padding:14px 55px 14px 16px;
+      border-radius:14px;font-size:1rem;
+      position:relative;line-height:1.5;
+      box-shadow:inset 0 0 12px rgba(0,255,132,0.2);
+    }
+    .copy-btn {
+      position:absolute;right:12px;top:12px;
+      background:linear-gradient(135deg,#00ff84,#00ccff);
+      border:none;padding:7px 14px;border-radius:8px;
+      cursor:pointer;font-size:0.85rem;font-weight:600;
+      color:#0f1224;
+      box-shadow:0 0 12px rgba(0,255,180,0.5);
+      transition:.3s;
+    }
+    .copy-btn:hover{transform:scale(1.05);}
+
+    /* CTA */
+    .cta{text-align:center;margin:70px 0;}
+    .cta button{
+      background:linear-gradient(135deg,#00ff84,#00ccff);
+      border:none;padding:18px 32px;
+      font-size:1.2rem;border-radius:14px;
+      cursor:pointer;font-weight:700;color:#0f1224;
+      box-shadow:0 0 22px rgba(0,255,180,0.6);
+      transition:.3s;
+    }
+    .cta button:hover{transform:scale(1.08);}
+
+    /* FOOTER */
+    footer {
+      background:#0b0d1a;text-align:center;
+      padding:20px;font-size:0.9rem;color:#777;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Effet blur prompts */
+    .blurred {filter:blur(6px);pointer-events:none;}
+
+    /* TIMER */
+    #timerOverlay {
+      position:fixed;bottom:20px;right:20px;
+      background:rgba(17,20,39,0.95);
+      padding:18px 22px;border-radius:14px;
+      z-index:9999;color:#00ff84;font-size:1rem;
+      text-align:center;box-shadow:0 0 15px rgba(0,255,180,0.5);
+      backdrop-filter:blur(10px);
+    }
+    #timerOverlay.hidden{display:none;}
+    #timerOverlay span{font-size:1.5rem;font-weight:700;display:block;margin-top:6px;}
+    #timerOverlay button{
+      margin-top:12px;background:linear-gradient(135deg,#00ff84,#00ccff);
+      border:none;padding:8px 14px;border-radius:8px;cursor:pointer;
+      font-weight:600;color:#0f1224;
+      box-shadow:0 0 10px rgba(0,255,180,0.5);
+    }
+
+    @media(max-width:768px){
+      .hero h2{font-size:2rem;}
+      .hero p{font-size:1rem;}
+      header h1{font-size:1.3rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+  <div class="logo-container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Pich_out.png" alt="Logo Mon Entreprise">
+    <h1> DIGITAL <i> service </i></h1>
+  </div>
+  <a href="https://digitalmindrodolphebf.github.io/Paiement-/" target="_blank">
+  <button>Obtenir un accès illimité.</button>
+</a>
+</header>
+
+<style>
+/* Container logo + titre */
+.logo-container {
+  display: flex;
+  flex-direction: column; /* logo au-dessus du texte */
+  align-items: flex-start; /* aligné à gauche (ou center si tu veux centré) */
+  gap: 6px;
+}
+
+.logo-container img {
+  height: 45px; /* ajuste la taille du logo */
+  width: auto;
+  object-fit: contain;
+}
+</style>
+  <section class="hero">
+    <h2>Pack 110 Prompts Pro</h2>
+    <p>Transformez vos photos produits en visuels <strong>clairs, dynamiques et hyper réalistes</strong> grâce à nos prompts optimisés.</p>
+  </section>
+
+<!-- Section Tutoriel -->
+<section class="tutorial">
+  <h3>🎥 Tutoriel Vidéo</h3>
+  <p>Regardez ce tutoriel pour apprendre à utiliser les prompts et transformer vos visuels en images professionnelles.</p>
+
+  <div class="video-container">
+  <iframe width="560" height="315" 
+    src="https://www.youtube.com/embed/vBe36ZnXHVw?vq=hd1080&autoplay=1&rel=0&modestbranding=1" 
+    title="Tutoriel vidéo YouTube"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+</iframe>
+  </div>
+</section>
+
+<style>
+.tutorial {
+  max-width: 900px;
+  margin: 60px auto;
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.tutorial h3 {
+  font-size: 1.6rem;
+  color: #00ff84;
+  margin-bottom: 12px;
+}
+.tutorial p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* Ratio 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(0,255,132,0.4);
+}
+.video-container iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+</style>
+  <section class="instructions">
+  <h3>🚀 Comment utiliser :</h3>
+  <ol>
+    <li><span>📸</span> Prenez une photo de votre produit.</li>
+    <li><span>🌐</span> Allez sur <a href="https://chatgpt.com/" target="_blank">ChatGPT</a>.</li>
+    <li><span>🖼️</span> Importez la photo.</li>
+    <li><span>✍️</span> Copiez un des prompts ci-dessous.</li>
+    <li><span>⚡</span> Obtenez une image <strong>pro</strong> instantanément.</li>
+  </ol>
+</section>
+
+<style>
+/* Section instructions stylisée */
+.instructions {
+  background: linear-gradient(135deg, rgba(0,255,132,0.08), rgba(0,200,255,0.06));
+  border: 1px solid rgba(255,255,255,0.15);
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 18px;
+  max-width: 900px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  text-align: left;
+  animation: fadeIn 1s ease-out;
+}
+
+.instructions h3 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  color: #00ff84;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+}
+.instructions h3::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #00ff84;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+.instructions ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+
+.instructions li {
+  position: relative;
+  font-size: 1rem;
+  padding: 14px 14px 14px 45px;
+  margin: 10px 0;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.instructions li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0,255,132,0.25);
+}
+
+.instructions li span {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #00ff84;
+}
+
+.instructions a {
+  color: #00e0ff;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.instructions a:hover {
+  color: #00ff84;
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+</style>
+  <section id="prompts" class="prompts">
+  <div class="prompt-card">
+    <div class="images">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/FB_Imgava.jpg" alt="Avant">
+      <span class="sticker">➡️</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Apr%C3%A8s_image.png" alt="Après">
+    </div>
+    <div class="prompt-box">
+      A high-end lifestyle photo of a young man with medium skin tone and a natural tan. He has medium brown wavy hair styled back with soft volume. His facial expression is confident yet relaxed, with slightly squinted eyes and a faint smile. He is wearing light beige chinos with a relaxed fit, showing natural creases, and his hands are casually in his front pockets. On his left wrist, there is a large elegant wristwatch with a metallic strap, and a subtle silver necklace slightly peeks out from under the collar. The man is leaning casually against a modern wall made of black matte wooden or metal slats, with a textured background in muted red and dark gray tones. The pose is stylish: upper body leaning slightly forward, one arm relaxed at the side. The mood is elegant, modern, and effortless cool, like an editorial fashion campaign. The lighting is soft and diffused, creating a natural, professional, and artistic look. The refined color palette includes navy, beige, red, and black.
+      <button class="copy-btn" onclick="copyPrompt(this)">Copier</button>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="images">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/Screenshou.jpg" alt="Avant">
+      <span class="sticker">➡️</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Wiki_compi.png" alt="Après">
+    </div>
+    <div class="prompt-box">
+       Generate an ultra high-resolution (8K) luxury product photo featuring the imported product placed on a dramatic bed of matte black charcoal chunks interspersed with glowing red embers. The product must remain exactly as uploaded — no alterations to logo, text, label, color, material, or cap. Position it diagonally at the center of the frame, resting securely on the charcoal. Capture the scene from a top-down (bird’s-eye) perspective, with the label in crisp, sharp focus. Use cinematic soft but directional lighting to create elegant reflections on the glossy surface, enhancing realism without distortion. Surround the product with glowing embers and textured charcoal, framing it like a spotlight. The mood should feel intense, dark, and premium, with a striking contrast between the rugged black charcoal and the fiery red glow. Ensure hyper-realistic details, ultra-sharp textures, and a visually captivating, advertisement-quality finish suitable for luxury branding.
+      <button class="copy-btn" onclick="copyPrompt(this)">Copier</button>
+    </div>
+  </div>
+  
+   <div class="prompt-card">
+    <div class="images">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/FB_IMGyhr.jpg" alt="Avant">
+      <span class="sticker">➡️</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Rolpslb.png" alt="Après">
+    </div>
+    <div class="prompt-box">
+      Use the uploaded product image exactly as it is — do not alter, stylize, or change any part of the product. The shape, texture, color, logo, label, and any visible text must remain untouched, sharp, and clearly readable. No distortions, replacements, or modifications are allowed.
+
+Scene Setup:
+
+Surface: Cover the ground with a fine, light-colored sand layer. The sand should have natural granularity, unevenness, and soft shadows, giving an organic, warm contrast against the premium material of the product.
+
+Pedestal: Place the product upright in a stable, natural position on two stacked rectangular stone blocks:
+
+Bottom Block: Porous beige concrete or rough stone with slightly chipped edges.
+
+Top Block: Flat, dark slate-like stone with irregular cracks and natural ruggedness.
+
+Shadows: Ensure realistic soft shadows from the product onto the sand and blocks, matching lighting direction for natural depth.
+
+Background:
+
+A smooth vertical gradient in warm caramel tones, darker at the top and lighter at the bottom.
+
+No textures or patterns — only a clean, elegant, studio-lit gradient.
+
+The tones should subtly complement the product’s natural color.
+
+Lighting:
+
+Controlled, soft studio lighting from above and slightly to one side.
+
+Highlight the material texture (e.g., leather) with elegant reflections.
+
+Maintain balanced contrast — no harsh glare, no flat over-lighting.
+
+Focus & Framing:
+
+The product must remain the sharpest, clearest element in the frame.
+
+Camera angle: eye-level or slightly below, to give the product a grounded and premium presence.
+
+Orientation: vertical (9:18).
+
+Center the product with equal space above and below.
+
+Hyper-realistic, clean, and natural look — no CGI effects, no surreal styling, no cropping or distortion.
+      <button class="copy-btn" onclick="copyPrompt(this)">Copier</button>
+    </div>
+  </div>
+  
+   <div class="prompt-card">
+    <div class="images">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Toyuop.jpg" alt="Avant">
+      <span class="sticker">➡️</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Serviceti.png" alt="Après">
+    </div>
+    <div class="prompt-box">
+      Create a hyper-realistic, premium product photo using my exact perfume bottle from the uploaded image. Do not change, edit, or distort the liquid color, label, logo, or any details — they must stay 100% identical and crystal clear. Position the bottle at a slight diagonal tilt, floating above a smooth, slightly reflective surface, inspired by the reference image. Use a strong, warm side light that shines through the liquid to reveal its natural rich amber tone, but make the overall scene slightly brighter and more luminous than the previous version — just enough to bring out elegant highlights and subtle details without losing the dramatic shadows. The light should cast a crisp shadow and a clear, soft reflection on the surface. Keep the background clean, dark and minimal, but let a soft warm glow spread a bit more light into the surrounding space to lift the mood. The final image must look luxurious, natural and polished like a high-end magazine shoot, with perfectly sharp text and no changes to the original bottle.
+      <button class="copy-btn" onclick="copyPrompt(this)">Copier</button>
+    </div>
+  </div>
+</section>
+<style>
+/* Images container */
+.images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Default PC style : horizontal */
+.images {
+  flex-direction: row;
+}
+.sticker {
+  font-size: 2rem;
+  color: #00ff84;
+  animation: bounce 1.5s infinite;
+}
+
+/* Mobile style : vertical */
+@media (max-width: 768px) {
+  .images {
+    flex-direction: column;
+  }
+  .sticker {
+    transform: rotate(90deg); /* flèche devient verticale ⬇️ */
+  }
+}
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-6px);}
+}
+</style>
+  <section class="cta">
+    <button 
+  onclick="window.location.href='https://digitalmindrodolphebf.github.io/Paiement-/'" 
+  style="
+    background-color:#ff0000; 
+    color:white; 
+    padding:12px 20px; 
+    border:none; 
+    border-radius:8px; 
+    font-size:16px; 
+    cursor:pointer;
+    font-weight:bold;
+  ">
+  ➡ Découvrir les 110 prompts
+</button>
+  </section>
+  <p>Vous rencontrez des soucis? ecrivez-nous sur <b> WatsApp +226 56 85 32 44 </b></p>
+
+  <footer>
+    © 2025 Mon Entreprise — Tous droits réservés
+  </footer>
+
+  <!-- Timer Overlay -->
+  <div id="timerOverlay" class="hidden">
+    <div>⏳ Accès dans</div>
+    <span id="timer">5:00</span>
+    <button 
+  onclick="window.location.href='https://digitalmindrodolphebf.github.io/Paiement-/'" 
+  style="
+    background-color:#ff0000; 
+    color:white; 
+    padding:12px 20px; 
+    border:none; 
+    border-radius:8px; 
+    font-size:16px; 
+    cursor:pointer;
+    font-weight:bold;
+  ">
+  Obtenir le Pack complet
+</button>
+  </div>
+  <script>
+    function copyPrompt(btn){
+      const text=btn.parentElement.textContent.replace("Copier","").trim();
+      navigator.clipboard.writeText(text).then(()=>{
+        btn.innerText="✔ Copié !";
+        setTimeout(()=>btn.innerText="Copier",1500);
+      });
+    }
+
+    const overlay = document.getElementById("timerOverlay");
+    const timerDisplay = document.getElementById("timer");
+    let duration = 5*60; // 5 min
+
+    function updateTimer(){
+      let minutes=Math.floor(duration/60);
+      let seconds=duration%60;
+      timerDisplay.textContent=`${minutes}:${seconds<5?"0"+seconds:seconds}`;
+      if(duration<=0){
+        clearInterval(countdown);
+        overlay.classList.add("hidden");
+        document.querySelectorAll(".prompt-box").forEach(box=>box.classList.remove("blurred"));
+      }
+      duration--;
+    }
+
+    if(localStorage.getItem("visited")){
+      document.querySelectorAll(".prompt-box").forEach(box=>box.classList.add("blurred"));
+      overlay.classList.remove("hidden");
+      updateTimer();
+      var countdown=setInterval(updateTimer,1000);
+    } else {
+      localStorage.setItem("visited","true");
+    }
+  </script>
+</body>
+</html>
